@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="h-[100vh] flex justify-center items-center">
+      <form class="flex flex-col border border-black gap-4 p-10" action="/user/login" method="post">
+        <input
+          class="border px-3 py-2 border-black"
+          name="userName"
+          placeholder="Enter your name"
+          type="text"
+        />
+        <input
+          class="border px-3 py-2 border-black"
+          name="password"
+          placeholder="Enter your password"
+          type="password"
+        />
+        <button class="bg-gray-600 text-white border px-3 py-2">
+         Login
+        </button>
+        <a href="/user/register">register</a>
+      </form>
+    </div>
+  </body>
+</html>

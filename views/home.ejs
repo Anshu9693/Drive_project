@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-500 relative">
+    <!-- Open Upload Button -->
+    <button
+      onclick="show();"
+      class="top-4 left-4 bg-gray-400 py-1 px-2 border rounded-[50px] hover:bg-gray-300 active:scale-[1.1]"
+    >
+      Upload file
+    </button>
+
+    <a href="/user/logout">logout</a>
+
+    <div class="w-full flex flex-col mt-7 gap-4">
+      <% files.forEach(file => { %>
+      <div class="w-full bg-green-400 flex justify-between p-2">
+        <%= file.originalname %>
+        <a href="/download/<%=file.path%>" download="<%=file.originalname%>"
+          >⬇️</a
+        >
+      </div>
+
+      <% }) %>
+    </div>
+
+    <!-- Upload Modal -->
+    <div
+      id="upload"
+      class="hidden fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+    >
+      <!-- Card -->
+      <div class="relative bg-white p-6 rounded-lg w-[90%] max-w-md">
+        <!-- ❌ Close Button -->
+        <button
+          onclick="hide();"
+          class="absolute top-2 right-2 text-gray-500 hover:text-red-500 text-xl font-bold"
+        >
+          ✖
+        </button>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+          <div
+            class="flex flex-col items-center justify-center w-full h-64 border border-dashed border-gray-400 rounded-lg"
+          >
+            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+              <svg
+                class="w-8 h-8 mb-4"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 5v9m-5 0H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2M8 9l4-5 4 5"
+                />
+              </svg>
+
+              <p class="mb-2 text-sm">Click the button below to upload</p>
+              <p class="text-xs mb-4">
+                Max. File Size: <span class="font-semibold">30MB</span>
+              </p>
+
+              <!-- Browse Button -->
+              <button
+                type="button"
+                onclick="document.getElementById('dropzone-file-2').click()"
+                class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500"
+              >
+                Browse file
+              </button>
+            </div>
+
+            <!-- Hidden Input -->
+            <input
+              id="dropzone-file-2"
+              type="file"
+              class="hidden"
+              name="file"
+            />
+          </div>
+          <button
+            class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500"
+          >
+            upload file
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const show = () => {
+        document.getElementById("upload").classList.remove("hidden");
+      };
+
+      const hide = () => {
+        document.getElementById("upload").classList.add("hidden");
+      };
+    </script>
+  </body>
+</html>
